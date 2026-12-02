@@ -24,7 +24,8 @@ h1{font:800 clamp(32px,5vw,48px)/1.05 system-ui,sans-serif;letter-spacing:-.02em
 .btn:focus-visible{outline:3px solid #ffc94a;outline-offset:2px}
 .ctl span{color:#ffe3e8;font-size:14px}
 h3{font:700 22px/1.2 system-ui,sans-serif;margin:0 0 12px}
-h3.sub{margin-block-start:32px}
+h4{font:700 18px/1.2 system-ui,sans-serif;margin:32px 0 12px}
+#code-prompt{white-space:pre-wrap}
 .codebox+.codebox{margin-block-start:12px}
 .cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px)}
 .codebox{position:relative}
@@ -104,7 +105,7 @@ td code{font-size:13px;white-space:nowrap}
   &lt;/div&gt;
 &lt;/advent-door&gt;</code></pre></div>
       <p class="note">Confetti clones each element in the confetti slot, like Web Awesome’s <code>&lt;wa-icon&gt;</code> or any <code>svg</code> or <code>img</code>. Without icons it throws paper.</p>
-      <h3 class="sub">A whole calendar</h3>
+      <h4>A whole calendar</h4>
       <div class="codebox"><wa-copy-button class="copy" from="code-window"></wa-copy-button><pre id="code-window"><code>&lt;link rel="stylesheet" href="advent-window.css"&gt;
 &lt;script type="module" src="advent-door.js"&gt;&lt;/script&gt;
 &lt;script type="module" src="advent-window.js"&gt;&lt;/script&gt;
@@ -127,6 +128,13 @@ td code{font-size:13px;white-space:nowrap}
   ]
 }</code></pre></div>
       <p class="note"><code>&lt;advent-window&gt;</code> fills only unlocked doors from <code>src</code>, so future content never ships in the markup. Image paths resolve against the JSON’s URL, only today’s door throws confetti, and today’s door scrolls into view.</p>
+      <h4>Sample Agent Prompt</h4>
+      <div class="codebox"><wa-copy-button class="copy" from="code-prompt"></wa-copy-button><pre id="code-prompt"><code>Add an advent calendar to my site with &lt;advent-door&gt; and &lt;advent-window&gt; from https://advent-calendar.11ty.dev/.
+- Copy https://advent-calendar.11ty.dev/advent-door.js, https://advent-calendar.11ty.dev/advent-window.js and https://advent-calendar.11ty.dev/advent-window.css into my site.
+- Link advent-window.css in the &lt;head&gt; and load advent-door.js and advent-window.js as modules.
+- Inside &lt;advent-window src="https://advent-calendar.11ty.dev/service/content.json"&gt;, add 24 empty &lt;advent-door&gt; elements, one per day, each with a day and an unlock date-time at midnight in my time zone (e.g. 2026-12-01T00:00-06:00).
+- To use my own content instead, host a content.json with a "doors" array and point src at it: each entry has a day, an html string with an h2, a short paragraph and a &lt;div class="cta"&gt; link, and optional image, imagePosition, attributes and confetti fields.
+- Don't put door content in the HTML, so future days aren't spoiled.</code></pre></div>
     </div>
     <div>
       <h3>API</h3>
