@@ -4,66 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Advent Door Component</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion piece for a component demo: festive stage, sober docs
-   IDEA a shop window: three doors on a cranberry board, the component's spec sheet below
-   PICTURE the doors themselves, large, with Font Awesome confetti
-   COLOUR cranberry stage, white docs, gold accent
-   TYPE Rubik 800 + Inter
-   LAYOUT stage band with three doors in a row, controls under; docs below. Stack on phones */
 :root{color-scheme:light dark;--bg:light-dark(#fff,#13161b);--ink:light-dark(#16181d,#eceff3);--muted:light-dark(#555c66,#a9b0ba);--line:light-dark(#e3e6ea,#2b3038);--code:light-dark(#f4f5f7,#1c2027);--board:#b3122e}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{container-type:inline-size;margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+body{container-type:inline-size;margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif;overflow-x:clip}
 .band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5cqi,16px)}
 .wrap{max-width:1100px;margin:0 auto}
 .stage{background:radial-gradient(120% 90% at 20% 0%,#cf2443,var(--board) 50%,#8f0c24);color:#fff}
-h1{font:800 clamp(32px,5vw,48px)/1.05 Rubik,sans-serif;letter-spacing:-.02em;margin:0}
+h1{font:800 clamp(32px,5vw,48px)/1.05 system-ui,sans-serif;letter-spacing:-.02em;margin:0}
 .lede{margin:8px 0 28px;color:#ffe3e8;max-width:40em}
 /* Full-bleed shelf: spans the viewport, with padding that lines the first card up with the content column. */
-advent-window{--edge:max(5cqi,16px,(100cqi - 1100px) / 2);display:flex;gap:5em;overflow-x:scroll;overflow-y:hidden;scroll-snap-type:x mandatory;margin:-1em calc(50% - 50cqi);padding:1em var(--edge);scroll-padding-inline:var(--edge)}
-advent-window>advent-door{display:grid;flex:0 0 min(100%,20em);min-width:0;scroll-snap-align:center}
-advent-door{font-size:clamp(14px,1.6vw,17px);--advent-door-min-height:21em;--advent-door-font:Rubik,sans-serif}
-advent-door::part(contents){padding:1em 2.6em 1em 1.4em;background:linear-gradient(rgb(255 255 255/.85),rgb(255 255 255/.85)),var(--card-image,none) var(--card-image-position,right top / auto 90%) no-repeat,#fff;color:#16181d}
-advent-door:has(.cta)::part(contents){padding-block-end:4.4em}
-advent-door h2{font:700 1.25em/1.2 Rubik,sans-serif;margin:.2em 0 .4em}
-advent-door p{margin:0 0 .6em;font-size:.95em}
-/* Pinned to the card's bottom corner; the padding below reserves its space. */
-/* Button color follows the brand in the card's subhead, darkened for 4.5:1 contrast with white text. */
-advent-door{--cta:#146ebe}
-advent-door:has(> small wa-icon[name=build-awesome]){--cta:#00805a}
-advent-door:has(> small wa-icon[name=font-awesome]){--cta:#2f6fc4}
-advent-door:has(> small wa-icon[name=web-awesome]){--cta:#c9471f}
-advent-door .cta{position:absolute;inset-block-end:1em;inset-inline:1.4em 1em;display:flex;align-items:center;gap:1em}
-advent-door .cta a{display:flex;align-items:center;gap:.35em;font-weight:600;color:var(--cta);font-size:.85em}
-advent-door .cta a:last-child{font-size:1em;margin-inline-start:auto;display:flex;align-items:center;gap:.4em;padding:.5em 1em;border-radius:.4em;background:var(--cta);color:#fff;text-decoration:none}
-advent-door .cta a:last-child::after{content:"→"}
-advent-door .cta a:last-child:hover{background:color-mix(in srgb,var(--cta) 80%,#000)}
-advent-door .cta a:focus-visible{outline:3px solid #ffc94a;outline-offset:2px}
-advent-door small{color:#555c66;font-weight:600;font-size:.75em;text-transform:uppercase;letter-spacing:.08em}
-.brand{white-space:nowrap}
-wa-icon[family=brands][name=build-awesome]{color:#00a776}
-wa-icon[family=brands][name=font-awesome]{color:#548cd8}
-wa-icon[family=brands][name=web-awesome]{color:#f36945}
-advent-door:not(:defined){display:grid;place-items:center;box-sizing:border-box;min-height:var(--advent-door-min-height);background:var(--advent-door-color,#c81d3a);color:#fff;border-radius:10px;padding:1em}
-advent-door:not(:defined)::before{content:"December " attr(day);font-weight:600}
+.shelf{font-family:"Cera Round Pro",system-ui,sans-serif;--advent-door-font:"Cera Round Pro",sans-serif;--edge:max(5cqi,16px,(100cqi - 1100px) / 2);--advent-window-gap:5em;margin:-1em calc(50% - 50cqi);padding-inline:var(--edge);scroll-padding-inline:var(--edge)}
+.shelf h2,.shelf advent-door::part(number){font-weight:900}
 .ctl{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:28px}
 .ctl label{display:flex;gap:10px;align-items:center;font-weight:600;min-height:44px;cursor:pointer}
 .ctl input{width:20px;height:20px;accent-color:#ffc94a}
-.btn{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:2px solid #ffc94a;background:transparent;color:#fff;cursor:pointer}
+.btn{font:600 15px system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:2px solid #ffc94a;background:transparent;color:#fff;cursor:pointer}
 .btn:focus-visible{outline:3px solid #ffc94a;outline-offset:2px}
 .ctl span{color:#ffe3e8;font-size:14px}
-h3{font:700 22px/1.2 Rubik,sans-serif;margin:0 0 12px}
+h3{font:700 22px/1.2 system-ui,sans-serif;margin:0 0 12px}
 h3.sub{margin-block-start:32px}
 .codebox+.codebox{margin-block-start:12px}
 .cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px)}
 .codebox{position:relative}
 pre{margin:0;background:var(--code);border:1px solid var(--line);border-radius:10px;padding:16px;overflow-x:auto;font:13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace}
 .copy{position:absolute;top:8px;right:8px;border-radius:6px;background:color-mix(in srgb,var(--bg) 90%,transparent)}
-.copy:hover{background:#fff}
+.copy:hover{background:var(--bg)}
 .copy::part(button){background:none}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{text-align:left;padding:8px 8px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
@@ -73,6 +40,7 @@ td code{font-size:13px;white-space:nowrap}
 .note{color:var(--muted);font-size:14px;margin:12px 0 0}
 @media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
 </style>
+<link rel="stylesheet" href="./advent-window.css">
 <script type="module" src="./advent-door.js"></script>
 <script type="module" src="./advent-window.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@awesome.me/webawesome@3.15.0/dist-cdn/styles/themes/default.css">
@@ -85,7 +53,7 @@ td code{font-size:13px;white-space:nowrap}
   <div class="wrap">
     <h1 id="t">&lt;advent-door&gt;</h1>
     <p class="lede">One dependency-free web component. Knob turns, latch pops, door swings, Font Awesome icons fly. Locked doors rattle.</p>
-    <advent-window src="service/content.json">
+    <advent-window class="shelf" src="service/content.json">
       <advent-door day="1" unlock="2026-12-01T00:00-06:00"></advent-door>
       <advent-door day="2" unlock="2026-12-02T00:00-06:00"></advent-door>
       <advent-door day="3" unlock="2026-12-03T00:00-06:00"></advent-door>
@@ -137,7 +105,8 @@ td code{font-size:13px;white-space:nowrap}
 &lt;/advent-door&gt;</code></pre></div>
       <p class="note">Confetti clones each element in the confetti slot, like Web Awesome’s <code>&lt;wa-icon&gt;</code> or any <code>svg</code> or <code>img</code>. Without icons it throws paper.</p>
       <h3 class="sub">A whole calendar</h3>
-      <div class="codebox"><wa-copy-button class="copy" from="code-window"></wa-copy-button><pre id="code-window"><code>&lt;script type="module" src="advent-door.js"&gt;&lt;/script&gt;
+      <div class="codebox"><wa-copy-button class="copy" from="code-window"></wa-copy-button><pre id="code-window"><code>&lt;link rel="stylesheet" href="advent-window.css"&gt;
+&lt;script type="module" src="advent-door.js"&gt;&lt;/script&gt;
 &lt;script type="module" src="advent-window.js"&gt;&lt;/script&gt;
 
 &lt;advent-window src="content.json"&gt;

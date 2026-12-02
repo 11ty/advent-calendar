@@ -23,7 +23,7 @@ const LOCK = `<svg viewBox="0 -32 384 544" aria-hidden="true"><path fill="curren
 
 const css = `
 :host{--_c:var(--advent-door-color,#c81d3a);--_ink:var(--advent-door-ink,#fff);--_r:var(--advent-door-radius,10px);--_a:var(--advent-door-angle,-100deg);--_th:var(--advent-door-thickness,4px);display:grid;position:relative;perspective:var(--advent-door-perspective,3000px);min-height:var(--advent-door-min-height,8em);border-radius:var(--_r);-webkit-tap-highlight-color:transparent}
-.contents{position:relative;min-height:inherit;border-radius:inherit;box-shadow:inset 0 3px 12px rgb(0 0 0/.3);box-sizing:border-box;overflow:hidden}
+.contents{position:relative;isolation:isolate;min-height:inherit;border-radius:inherit;box-shadow:inset 0 3px 12px rgb(0 0 0/.3);box-sizing:border-box;overflow:hidden}.contents::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--advent-door-image,none) var(--advent-door-image-position,right top / auto 90%) no-repeat;opacity:var(--advent-door-image-opacity,.15);pointer-events:none}
 :host(:not([open]):not([data-animating])) .contents{visibility:hidden}
 .inner{transform-origin:30% 50%}
 .close{all:unset;position:absolute;top:.4em;right:.4em;width:2em;height:2em;display:grid;place-items:center;border-radius:50%;cursor:pointer;opacity:.55;transition:opacity .2s,background-color .2s}
