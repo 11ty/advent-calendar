@@ -4,7 +4,7 @@ advent-window>advent-door{--advent-door-back:light-dark(#eadcc6,#6b5843)}
 advent-window>advent-door{--advent-window-accent:#146ebe;--advent-window-link:light-dark(var(--advent-window-accent),#7fb6ff)}
 advent-window>advent-door::part(contents){padding:1em 2.6em 1em 1.4em;background:var(--advent-window-card,light-dark(#fff,#1c2027));color:var(--advent-window-ink,light-dark(#16181d,#eceff3))}
 advent-window>advent-door:has(.cta)::part(contents){padding-block-end:4.4em}
-advent-window>advent-door h2{font:700 1.25em/1.2 var(--advent-door-font,inherit);margin:.2em 0 .4em}
+advent-window>advent-door h2{font-family:var(--advent-door-font,inherit);font-size:1.25em;line-height:1.2;font-weight:700;letter-spacing:normal;margin:.2em 0 .4em;padding:0;border:0}
 advent-window>advent-door p{margin:0 0 .6em;font-size:.95em}
 advent-window>advent-door small{color:var(--advent-window-muted,light-dark(#555c66,#a9b0ba));font-weight:600;font-size:.75em;text-transform:uppercase;letter-spacing:.08em}
 advent-window>advent-door .cta{position:absolute;inset-block-end:1em;inset-inline:1.4em 1em;display:flex;align-items:center;gap:1em}
