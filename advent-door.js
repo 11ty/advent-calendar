@@ -42,7 +42,7 @@ const css = `
 .door:focus-visible{outline:3px solid var(--advent-door-focus,#ffc94a);outline-offset:3px}
 :host(:not([open]):not([data-locked]):not([data-animating])) .door:hover{transform:rotateY(-8deg)}
 .depth{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:left center;border-radius:inherit;transform:scaleZ(var(--advent-door-depth,.45))}
-:host([open]) .depth{transform:scaleZ(.02)}
+:host([open]) .depth{transform:scaleZ(.3)}
 .leaf{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:left center;border-radius:inherit}
 :host([open]) .leaf{transform:rotateY(var(--_a))}
 :host([open]) .door{pointer-events:none}
@@ -51,7 +51,7 @@ const css = `
 .face,.back{position:absolute;inset:0;border-radius:inherit;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-sizing:border-box}
 .back{overflow:hidden}
 .face{transform-style:preserve-3d;background:var(--_c);color:var(--_ink);border:2px dashed color-mix(in srgb,var(--_ink) 55%,transparent);box-shadow:0 2px 0 rgb(0 0 0/.2)}
-.back{transform:translateZ(calc(var(--_th) * -1)) rotateY(180deg);background:repeating-linear-gradient(115deg,rgb(120 90 50/.06) 0 2px,transparent 2px 7px),linear-gradient(90deg,var(--advent-door-back,#eadcc6),color-mix(in srgb,var(--advent-door-back,#eadcc6) 80%,#000))}
+.back{transform:translateZ(calc(var(--_th) * -1)) rotateY(180deg);background:repeating-linear-gradient(180deg,rgb(90 65 30/.1) 0 1px,transparent 1px 2.5em),repeating-linear-gradient(115deg,rgb(120 90 50/.06) 0 2px,transparent 2px 7px),linear-gradient(90deg,var(--advent-door-back,#eadcc6),color-mix(in srgb,var(--advent-door-back,#eadcc6) 80%,#000))}
 .edge{position:absolute;top:calc(var(--_r) * .5);bottom:calc(var(--_r) * .5);right:0;width:var(--_th);transform-origin:right center;transform:rotateY(-90deg);background:linear-gradient(90deg,#c9ad83,#e5d3b4 50%,#b99c71);border-radius:2px}
 :host(:not([open]):not([data-animating])) .edge{visibility:hidden}
 /* Face doesn't clip so hinges can sit on its border; these round their own corners. */
@@ -341,7 +341,7 @@ export class AdventDoor extends HTMLElement {
 				[glow, [o(peek, 0), o(peek, .07), o(1, .15), o(0, .17), o(0, 1)], 1900],
 				// Star is on the knob's face; it turns away as the door swings.
 				[this.#el.star, [o(1, 0), o(1, .2), o(0, .35), o(0, 1)], 1900],
-				[this.#el.depth, [{ ...sz(D), offset: 0 }, { ...sz(D), offset: .5 }, { ...sz(.02), offset: 1 }], 1900, "ease-in-out"],
+				[this.#el.depth, [{ ...sz(D), offset: 0 }, { ...sz(D), offset: .5 }, { ...sz(.3), offset: 1 }], 1900, "ease-in-out"],
 				[shade, [o(1, 0), o(1, .25), o(0, .75), o(0, 1)], 1900, "ease-out"],
 				[tint, [o(0, 0), o(0, .3), o(.35, .8), o(.35, 1)], 1900],
 			]);
@@ -352,7 +352,7 @@ export class AdventDoor extends HTMLElement {
 			[turn, [{ transform: "rotate(0)" }, { transform: "rotate(0)", offset: .72 }, { transform: "rotate(-30deg)", offset: .8 }, { transform: "rotate(0)" }], 620, "ease-out"],
 			[shade, [o(0, 0), o(1, .72), o(1, 1)], 620],
 			[this.#el.star, [o(0, 0), o(0, .5), o(1, .8), o(1, 1)], 620],
-			[this.#el.depth, [{ ...sz(.02), offset: 0 }, { ...sz(D), offset: .4 }, { ...sz(D), offset: 1 }], 620, "ease-out"],
+			[this.#el.depth, [{ ...sz(.3), offset: 0 }, { ...sz(D), offset: .4 }, { ...sz(D), offset: 1 }], 620, "ease-out"],
 			[tint, [o(.35, 0), o(0, .72), o(0, 1)], 620],
 		]);
 	}
