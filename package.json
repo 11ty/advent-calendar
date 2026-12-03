@@ -1,6 +1,6 @@
 {
   "name": "@11ty/advent-calendar",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Advent calendar web components: <advent-door> and <advent-container>.",
   "type": "module",
   "exports": {
