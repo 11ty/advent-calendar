@@ -127,14 +127,15 @@ td code{font-size:13px;white-space:nowrap}
     }
   ]
 }</code></pre></div>
-      <p class="note"><code>&lt;advent-window&gt;</code> fills only unlocked doors from <code>src</code>, so future content never ships in the markup. Image paths resolve against the JSON’s URL, only today’s door throws confetti, and today’s door scrolls into view.</p>
+      <p class="note"><code>&lt;advent-window&gt;</code> fills only unlocked doors from <code>src</code>, so future content never ships in the markup. Image paths resolve against the JSON’s URL, entries with <code>confetti</code> throw it, and today’s door scrolls into view.</p>
+      <p class="note">Without Web Awesome, add an icon as a child of <code>&lt;advent-window&gt;</code> with <code>slot</code> set to the <code>&lt;wa-icon&gt;</code> name it replaces, e.g. <code>&lt;svg slot="build-awesome"&gt;</code> or <code>@11ty/font-awesome</code>’s <code>&lt;i class="fa-brands fa-build-awesome" slot="build-awesome"&gt;</code>.</p>
       <h4>Sample Agent Prompt</h4>
       <div class="codebox"><wa-copy-button class="copy" from="code-prompt"></wa-copy-button><pre id="code-prompt"><code>Add an advent calendar to my site with &lt;advent-door&gt; and &lt;advent-window&gt; from https://advent-calendar.11ty.dev/.
 - Copy https://advent-calendar.11ty.dev/advent-door.js, https://advent-calendar.11ty.dev/advent-window.js and https://advent-calendar.11ty.dev/advent-window.css into my site.
 - Link advent-window.css in the &lt;head&gt; and load advent-door.js and advent-window.js as modules.
 - Inside &lt;advent-window src="https://advent-calendar.11ty.dev/service/content.json"&gt;, add 24 empty &lt;advent-door&gt; elements, one per day, each with a day and an unlock date-time at midnight in my time zone (e.g. 2026-12-01T00:00-06:00).
-- To use my own content instead, host a content.json with a "doors" array and point src at it: each entry has a day, an html string with an h2, a short paragraph and a &lt;div class="cta"&gt; link, and optional image, imagePosition, attributes and confetti fields.
-- Don't put door content in the HTML, so future days aren't spoiled.</code></pre></div>
+- Don't put door content in the HTML, so future days aren't spoiled.
+- Door content uses Web Awesome &lt;wa-icon&gt; elements. If my site already renders Font Awesome icons another way (a kit, its CSS or @11ty/font-awesome sprites), use that instead of loading Web Awesome: add each icon as a child of &lt;advent-window&gt; with slot set to the icon name, e.g. &lt;i class="fa-brands fa-build-awesome" slot="build-awesome"&gt;&lt;/i&gt;. Icons used: build-awesome, font-awesome, web-awesome and bluesky (brands); star, snowflake, image, wand-magic-sparkles, bell, tree, candy-cane and window-maximize (solid).</code></pre></div>
     </div>
     <div>
       <h3>API</h3>

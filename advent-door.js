@@ -96,8 +96,9 @@ const css = `
 .fx{position:absolute;inset:0;pointer-events:none;z-index:2}
 .bit{position:absolute;left:0;top:0;line-height:0;will-change:transform,opacity}
 .bit svg,.bit img{display:block;height:1em;width:auto;max-width:1.4em;fill:currentColor}
-.bit i{display:block;width:.6em;height:1em;background:currentColor;border-radius:.1em}
-.bit i.dot{width:.6em;height:.6em;border-radius:50%}
+.bit i{display:block;height:1em;max-width:1.4em;line-height:1}
+.bit .paper{width:.6em;background:currentColor;border-radius:.1em}
+.bit .paper.dot{height:.6em;border-radius:50%}
 `;
 
 export class AdventDoor extends HTMLElement {
@@ -375,9 +376,7 @@ export class AdventDoor extends HTMLElement {
 				bit.append(src[i % src.length].cloneNode(true));
 			} else {
 				let p = document.createElement("i");
-				if(i % 3 === 0) {
-					p.className = "dot";
-				}
+				p.className = i % 3 === 0 ? "paper dot" : "paper";
 				bit.append(p);
 			}
 			bit.style.color = colors[i % colors.length];

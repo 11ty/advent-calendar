@@ -14,16 +14,17 @@ advent-window>advent-door .cta a:last-child::after{content:"→"}
 advent-window>advent-door .cta a:last-child:hover{background:color-mix(in srgb,var(--advent-window-accent) 80%,#000)}
 advent-window>advent-door .cta a:focus-visible{outline:3px solid var(--advent-door-focus,#ffc94a);outline-offset:2px}
 /* Button color follows the brand in the card's subhead, darkened for 4.5:1 contrast with white text; links use the brand color itself on dark cards. */
-advent-window>advent-door:has(> small wa-icon[name=build-awesome]){--advent-window-accent:#00805a;--advent-window-link:light-dark(#00805a,#00a776)}
-advent-window>advent-door:has(> small wa-icon[name=font-awesome]){--advent-window-accent:#2f6fc4;--advent-window-link:light-dark(#2f6fc4,#548cd8)}
-advent-window>advent-door:has(> small wa-icon[name=web-awesome]){--advent-window-accent:#c9471f;--advent-window-link:light-dark(#c9471f,#f36945)}
+advent-window>advent-door:has(> small :is(wa-icon[name=build-awesome],[data-icon=build-awesome])){--advent-window-accent:#00805a;--advent-window-link:light-dark(#00805a,#00a776)}
+advent-window>advent-door:has(> small :is(wa-icon[name=font-awesome],[data-icon=font-awesome])){--advent-window-accent:#2f6fc4;--advent-window-link:light-dark(#2f6fc4,#548cd8)}
+advent-window>advent-door:has(> small :is(wa-icon[name=web-awesome],[data-icon=web-awesome])){--advent-window-accent:#c9471f;--advent-window-link:light-dark(#c9471f,#f36945)}
+advent-window>advent-door [data-icon]{height:1em;width:auto;vertical-align:-.125em;fill:currentColor}
 advent-window .brand{white-space:nowrap}
-advent-window wa-icon[family=brands][name=build-awesome]{color:#00a776}
-advent-window wa-icon[family=brands][name=font-awesome]{color:#548cd8}
-advent-window wa-icon[family=brands][name=web-awesome]{color:#f36945}
+advent-window :is(wa-icon[family=brands][name=build-awesome],[data-icon=build-awesome]){color:#00a776}
+advent-window :is(wa-icon[family=brands][name=font-awesome],[data-icon=font-awesome]){color:#548cd8}
+advent-window :is(wa-icon[family=brands][name=web-awesome],[data-icon=web-awesome]){color:#f36945}
 `;
 
-// Wraps <advent-door> elements: fills unlocked doors from a JSON `src`, keeps confetti for today's door and scrolls it into view.
+// Wraps <advent-door> elements: fills unlocked doors from a JSON `src` and scrolls today's door into view.
 export class AdventWindow extends HTMLElement {
 	static tagName = "advent-window";
 
@@ -72,7 +73,6 @@ export class AdventWindow extends HTMLElement {
 				this.#fill(entry, url);
 			}
 		}
-		this.#confetti();
 		// Fetch again when the next door unlocks.
 		let next = this.doors.find(door => door.locked);
 		if(next) {
@@ -96,22 +96,52 @@ export class AdventWindow extends HTMLElement {
 		if(entry.imagePosition) {
 			door.style.setProperty("--advent-door-image-position", entry.imagePosition);
 		}
-		door.append(document.createRange().createContextualFragment(entry.html || ""));
+		door.append(this.#parse(entry.html));
 		if(entry.confetti) {
-			door.insertAdjacentHTML("beforeend", `<div slot="confetti">${entry.confetti}</div>`);
+			let slot = document.createElement("div");
+			slot.slot = "confetti";
+			slot.append(this.#parse(entry.confetti));
+			door.append(slot);
+			if(!door.hasAttribute("confetti")) {
+				door.setAttribute("confetti", "");
+			}
 		}
 		door.setAttribute("data-loaded", "");
 	}
 
-	#confetti() {
-		let today = this.today;
-		for(let door of this.doors) {
-			if(door !== today) {
-				door.removeAttribute("confetti");
-			} else if(!door.hasAttribute("confetti")) {
-				door.setAttribute("confetti", "");
+	// A child with a matching `slot` (e.g. `<svg slot="build-awesome">`) stands in for `<wa-icon name="build-awesome">`.
+	#parse(html = "") {
+		let fragment = document.createRange().createContextualFragment(html);
+		for(let wa of fragment.querySelectorAll("wa-icon")) {
+			let name = wa.getAttribute("name");
+			let src = this.querySelector(`:scope > [slot="${CSS.escape(name)}"]`);
+			if(!src) {
+				continue;
 			}
+			let icon = src.cloneNode(true);
+			icon.removeAttribute("slot");
+			icon.setAttribute("data-icon", name);
+			// Sprite references don't resolve inside advent-door's shadow root (confetti), so inline the symbol.
+			for(let use of icon.querySelectorAll("use")) {
+				let symbol = document.getElementById((use.getAttribute("href") || use.getAttribute("xlink:href") || "").slice(1));
+				if(symbol) {
+					if(!icon.hasAttribute("viewBox") && symbol.hasAttribute("viewBox")) {
+						icon.setAttribute("viewBox", symbol.getAttribute("viewBox"));
+					}
+					use.replaceWith(...[...symbol.childNodes].map(n => n.cloneNode(true)));
+				}
+			}
+			let label = wa.getAttribute("label");
+			if(label) {
+				icon.setAttribute("aria-label", label);
+				icon.setAttribute("role", "img");
+				icon.removeAttribute("aria-hidden");
+			} else {
+				icon.setAttribute("aria-hidden", "true");
+			}
+			wa.replaceWith(icon);
 		}
+		return fragment;
 	}
 
 	// Only scroll when today's door is cut off, so the row doesn't jump after load.
