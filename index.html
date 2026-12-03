@@ -153,6 +153,7 @@ td code{font-size:13px;white-space:nowrap}
   ]
 }</code></pre></div>
       <p class="note"><code>&lt;advent-container&gt;</code> fills only unlocked doors from <code>src</code>, so future content never ships in the markup. A <code>brand</code> icon shows faintly on the door face, even while locked. Image paths resolve against the JSON’s URL, entries with <code>confetti</code> throw it, an optional <code>&lt;div data-heading&gt;</code> card moves just before today’s door (a <code>data-today</code> button inside scrolls to it and opens it), and today’s door scrolls into view.</p>
+      <p class="note">The demos use Cera Round Pro only if it’s installed on your computer; no web font is loaded, so it falls back to <code>system-ui</code>. Set <code>--advent-door-font</code> to use your own.</p>
       <p class="note">Without Web Awesome, add an icon as a child of <code>&lt;advent-container&gt;</code> with <code>slot</code> set to the <code>&lt;wa-icon&gt;</code> name it replaces, e.g. <code>&lt;svg slot="build-awesome"&gt;</code> or <code>@11ty/font-awesome</code>’s <code>&lt;i class="fa-brands fa-build-awesome" slot="build-awesome"&gt;</code>.</p>
       <h4>Sample Agent Prompt</h4>
       <div class="codebox"><wa-copy-button class="copy" from="code-prompt"></wa-copy-button><pre id="code-prompt"><code>Add an advent calendar to my site with &lt;advent-door&gt; and &lt;advent-container&gt; from the @11ty/advent-calendar npm package.
