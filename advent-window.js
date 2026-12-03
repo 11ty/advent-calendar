@@ -11,12 +11,13 @@ advent-window>advent-door .cta{position:absolute;inset-block-end:1em;inset-inlin
 advent-window>advent-door .cta a{display:flex;align-items:center;gap:.35em;font-family:var(--advent-door-font,inherit);font-weight:700;font-size:.85em;color:var(--advent-window-link)}
 advent-window>advent-door .cta a:last-child{margin-inline-start:auto;gap:.4em;padding:.5em 1em;border-radius:.4em;font-size:1em;background:var(--advent-window-accent);color:#fff;text-decoration:none}
 advent-window>advent-door .cta a:last-child::after{content:"→"}
+advent-window>advent-door .cta a:last-child :is(wa-icon,[data-icon]){color:inherit}
 advent-window>advent-door .cta a:last-child:hover{background:color-mix(in srgb,var(--advent-window-accent) 80%,#000)}
 advent-window>advent-door .cta a:focus-visible{outline:3px solid var(--advent-door-focus,#ffc94a);outline-offset:2px}
-/* Button color follows the brand in the card's subhead, darkened for 4.5:1 contrast with white text; links use the brand color itself on dark cards. */
-advent-window>advent-door:has(> small :is(wa-icon[name=build-awesome],[data-icon=build-awesome])){--advent-window-accent:#00805a;--advent-window-link:light-dark(#00805a,#00a776)}
-advent-window>advent-door:has(> small :is(wa-icon[name=font-awesome],[data-icon=font-awesome])){--advent-window-accent:#2f6fc4;--advent-window-link:light-dark(#2f6fc4,#548cd8)}
-advent-window>advent-door:has(> small :is(wa-icon[name=web-awesome],[data-icon=web-awesome])){--advent-window-accent:#c9471f;--advent-window-link:light-dark(#c9471f,#f36945)}
+/* Button color follows the door's brand, darkened for 4.5:1 contrast with white text; links use the brand color itself on dark cards. */
+advent-window>advent-door:has(> [data-brand]:is(wa-icon[name=build-awesome],[data-icon=build-awesome])){--advent-window-accent:#00805a;--advent-window-link:light-dark(#00805a,#00a776)}
+advent-window>advent-door:has(> [data-brand]:is(wa-icon[name=font-awesome],[data-icon=font-awesome])){--advent-window-accent:#2f6fc4;--advent-window-link:light-dark(#2f6fc4,#548cd8)}
+advent-window>advent-door:has(> [data-brand]:is(wa-icon[name=web-awesome],[data-icon=web-awesome])){--advent-window-accent:#c9471f;--advent-window-link:light-dark(#c9471f,#f36945)}
 advent-window>advent-door [data-icon]{height:1em;width:auto;vertical-align:-.125em;fill:currentColor}
 advent-window .brand{white-space:nowrap}
 advent-window :is(wa-icon[family=brands][name=build-awesome],[data-icon=build-awesome]){color:#00a776}
