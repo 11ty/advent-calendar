@@ -19,13 +19,11 @@ h1{font:800 clamp(32px,5vw,48px)/1.05 system-ui,sans-serif;letter-spacing:-.02em
 /* Full-bleed shelf: spans the viewport, with padding that lines the first card up with the content column. */
 .shelf{font-family:"Cera Round Pro",system-ui,sans-serif;--advent-door-font:"Cera Round Pro",sans-serif;--edge:max(5cqi,16px,(100cqi - 1100px) / 2);--advent-container-gap:clamp(1.5em,8cqi,5em);margin:0 calc(50% - 50cqi);padding-block:2em;padding-inline:var(--edge);scroll-padding-inline:var(--edge)}
 .shelf h2,.shelf [data-heading] p,.shelf advent-door::part(number){font-weight:900}
-.solo{font-family:"Cera Round Pro",system-ui,sans-serif;--advent-door-font:"Cera Round Pro",sans-serif;--advent-container-door-width:20em;--advent-container-gap:3em;padding-block:0}
+.solo{font-family:"Cera Round Pro",system-ui,sans-serif;--advent-door-font:"Cera Round Pro",sans-serif;--advent-container-gap:1.5em;padding-block:0}
 .solo h2,.solo [data-heading] p{font-weight:900}
-/* A fixed basis, since the percentage in the default can't resolve while the box sizes to fit. */
-.solo>[data-heading]{flex-basis:13em}
-/* Never scrolls: wraps on narrow screens instead. */
-.solo{overflow:visible;flex-wrap:wrap}
-.solo>advent-door{max-width:100%}
+/* Heading stacks above the door; children size to content instead of the horizontal flex basis. */
+.solo{flex-direction:column;align-items:center;overflow:visible}
+.solo>[data-heading],.solo>advent-door{flex:0 0 auto;width:20em;max-width:100%}
 .demo-label{font:700 22px/1.2 system-ui,sans-serif;margin:32px 0 12px}
 .wrap>.demo-label:first-child{margin-block-start:0}
 .boxed{padding:clamp(20px,4vw,40px);border-radius:16px}
@@ -63,7 +61,7 @@ td code{font-size:13px;white-space:nowrap}
     <h2 class="demo-label">&lt;advent-door&gt;</h2>
     <div class="stage boxed">
     <advent-container class="solo" src="https://build.awesome.me/api/advent/content.json">
-      <div data-heading><p>Advent of Awesome</p><button type="button" data-today>Open Today</button></div>
+      <div data-heading><p>Advent of Awesome</p></div>
       <advent-door id="solo"></advent-door>
     </advent-container>
     <script>
