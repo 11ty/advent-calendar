@@ -15,8 +15,8 @@ body{container-type:inline-size;margin:0;background:var(--bg);color:var(--ink);f
 h1{font:800 clamp(32px,5vw,48px)/1.05 system-ui,sans-serif;letter-spacing:-.02em;margin:0}
 .lede{margin:8px 0 28px;color:#ffe3e8;max-width:40em}
 /* Full-bleed shelf: spans the viewport, with padding that lines the first card up with the content column. */
-.shelf{font-family:"Cera Round Pro",system-ui,sans-serif;--advent-door-font:"Cera Round Pro",sans-serif;--edge:max(5cqi,16px,(100cqi - 1100px) / 2);--advent-window-gap:5em;margin:-1em calc(50% - 50cqi);padding-inline:var(--edge);scroll-padding-inline:var(--edge)}
-.shelf h2,.shelf advent-door::part(number){font-weight:900}
+.shelf{font-family:"Cera Round Pro",system-ui,sans-serif;--advent-door-font:"Cera Round Pro",sans-serif;--edge:max(5cqi,16px,(100cqi - 1100px) / 2);--advent-window-gap:clamp(1.5em,8cqi,5em);margin:-1em calc(50% - 50cqi);padding-inline:var(--edge);scroll-padding-inline:var(--edge)}
+.shelf h2,.shelf [data-heading] p,.shelf advent-door::part(number){font-weight:900}
 .ctl{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:28px}
 .ctl label{display:flex;gap:10px;align-items:center;font-weight:600;min-height:44px;cursor:pointer}
 .ctl input{width:20px;height:20px;accent-color:#ffc94a}
@@ -55,6 +55,7 @@ td code{font-size:13px;white-space:nowrap}
     <h1 id="t">&lt;advent-door&gt;</h1>
     <p class="lede">One dependency-free web component. Knob turns, latch pops, door swings, Font Awesome icons fly. Locked doors rattle.</p>
     <advent-window class="shelf" src="service/content.json">
+      <div data-heading><p>Advent of Awesome</p><button type="button" data-today>Open Today</button></div>
       <advent-door day="1" unlock="2026-12-01T00:00-06:00"></advent-door>
       <advent-door day="2" unlock="2026-12-02T00:00-06:00"></advent-door>
       <advent-door day="3" unlock="2026-12-03T00:00-06:00"></advent-door>
@@ -111,6 +112,7 @@ td code{font-size:13px;white-space:nowrap}
 &lt;script type="module" src="advent-window.js"&gt;&lt;/script&gt;
 
 &lt;advent-window src="content.json"&gt;
+  &lt;div data-heading&gt;&lt;p&gt;Advent of Awesome&lt;/p&gt;&lt;button type="button" data-today&gt;Open Today&lt;/button&gt;&lt;/div&gt;
   &lt;advent-door day="1" unlock="2026-12-01T00:00-06:00"&gt;&lt;/advent-door&gt;
   &lt;advent-door day="2" unlock="2026-12-02T00:00-06:00"&gt;&lt;/advent-door&gt;
   &lt;!-- … through day 24 --&gt;
@@ -128,7 +130,7 @@ td code{font-size:13px;white-space:nowrap}
     }
   ]
 }</code></pre></div>
-      <p class="note"><code>&lt;advent-window&gt;</code> fills only unlocked doors from <code>src</code>, so future content never ships in the markup. A <code>brand</code> icon shows faintly on the door face, even while locked. Image paths resolve against the JSON’s URL, entries with <code>confetti</code> throw it, and today’s door scrolls into view.</p>
+      <p class="note"><code>&lt;advent-window&gt;</code> fills only unlocked doors from <code>src</code>, so future content never ships in the markup. A <code>brand</code> icon shows faintly on the door face, even while locked. Image paths resolve against the JSON’s URL, entries with <code>confetti</code> throw it, an optional <code>&lt;div data-heading&gt;</code> card moves just before today’s door (a <code>data-today</code> button inside scrolls to it and opens it), and today’s door scrolls into view.</p>
       <p class="note">Without Web Awesome, add an icon as a child of <code>&lt;advent-window&gt;</code> with <code>slot</code> set to the <code>&lt;wa-icon&gt;</code> name it replaces, e.g. <code>&lt;svg slot="build-awesome"&gt;</code> or <code>@11ty/font-awesome</code>’s <code>&lt;i class="fa-brands fa-build-awesome" slot="build-awesome"&gt;</code>.</p>
       <h4>Sample Agent Prompt</h4>
       <div class="codebox"><wa-copy-button class="copy" from="code-prompt"></wa-copy-button><pre id="code-prompt"><code>Add an advent calendar to my site with &lt;advent-door&gt; and &lt;advent-window&gt; from https://advent-calendar.11ty.dev/.

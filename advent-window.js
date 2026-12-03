@@ -26,7 +26,7 @@ advent-window :is(wa-icon[family=brands][name=web-awesome],[data-icon=web-awesom
 advent-window>advent-door>[slot=front][data-brand]{inset:0;margin:auto;width:1em;height:1em;font-size:10em;color:#000;opacity:.12;pointer-events:none}
 `;
 
-// Wraps <advent-door> elements: fills unlocked doors from a JSON `src` and scrolls today's door into view.
+// Wraps <advent-door> elements: fills unlocked doors from a JSON `src`, puts a `[data-heading]` card before today's door and scrolls it into view.
 export class AdventWindow extends HTMLElement {
 	static tagName = "advent-window";
 
@@ -42,6 +42,15 @@ export class AdventWindow extends HTMLElement {
 
 	#timer;
 
+	constructor() {
+		super();
+		this.addEventListener("click", e => {
+			if(e.target.closest("[data-today]")) {
+				this.scrollToToday();
+			}
+		});
+	}
+
 	get doors() {
 		return [...this.querySelectorAll(":scope > advent-door")];
 	}
@@ -53,8 +62,40 @@ export class AdventWindow extends HTMLElement {
 
 	async connectedCallback() {
 		await customElements.whenDefined("advent-door");
+		// The heading card sits just before today's door.
+		let heading = this.querySelector(":scope > [data-heading]");
+		if(heading && this.today) {
+			this.today.before(heading);
+		}
 		this.#reveal();
 		await this.load();
+	}
+
+	// Centers today's door, then opens it once the scroll settles.
+	async scrollToToday() {
+		let door = this.today;
+		if(!door) {
+			return;
+		}
+		let left = this.#offset(door);
+		if(Math.abs(left) > 1) {
+			let smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+			let done = new Promise(resolve => {
+				this.addEventListener("scrollend", resolve, { once: true });
+				// Fallback for browsers without `scrollend`.
+				setTimeout(resolve, 1000);
+			});
+			this.scrollBy({ left, behavior: smooth ? "smooth" : "instant" });
+			await done;
+		}
+		await door.toggle(true);
+	}
+
+	// Horizontal distance from the row's center to the element's center.
+	#offset(el) {
+		let view = this.getBoundingClientRect();
+		let rect = el.getBoundingClientRect();
+		return rect.left + rect.width / 2 - (view.left + view.width / 2);
 	}
 
 	disconnectedCallback() {
@@ -164,16 +205,17 @@ export class AdventWindow extends HTMLElement {
 		return fragment;
 	}
 
-	// Only scroll when today's door is cut off, so the row doesn't jump after load.
+	// Centers the heading card; without one, scrolls only when today's door is cut off so the row doesn't jump.
 	#reveal() {
-		let door = this.today;
-		if(!door) {
+		let heading = this.querySelector(":scope > [data-heading]");
+		let target = heading || this.today;
+		if(!target) {
 			return;
 		}
 		let view = this.getBoundingClientRect();
-		let rect = door.getBoundingClientRect();
-		if(rect.left < view.left || rect.right > view.right) {
-			this.scrollLeft += rect.left + rect.width / 2 - (view.left + view.width / 2);
+		let rect = target.getBoundingClientRect();
+		if(heading || rect.left < view.left || rect.right > view.right) {
+			this.scrollLeft += this.#offset(target);
 		}
 	}
 }
