@@ -1,0 +1,29 @@
+# @11ty/advent-calendar
+
+Advent calendar web components: `<advent-door>` and `<advent-container>`.
+
+## Install
+
+```sh
+npm install @11ty/advent-calendar
+```
+
+## Usage
+
+```html
+<link rel="stylesheet" href="advent-container.css">
+<script type="module" src="advent-door.js"></script>
+<script type="module" src="advent-container.js"></script>
+
+<advent-container src="https://build.awesome.me/api/advent/content.json">
+  <advent-door day="1" unlock="2026-12-01T00:00-06:00"></advent-door>
+  <advent-door day="2" unlock="2026-12-02T00:00-06:00"></advent-door>
+  <!-- … through day 24 -->
+</advent-container>
+```
+
+Demo and full docs: https://advent-calendar.11ty.dev/
+
+## License
+
+MIT
