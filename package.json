@@ -1,0 +1,32 @@
+{
+  "name": "@11ty/advent-calendar",
+  "version": "1.0.0",
+  "description": "Advent calendar web components: <advent-door> and <advent-container>.",
+  "type": "module",
+  "exports": {
+    "./advent-door.js": "./advent-door.js",
+    "./advent-container.js": "./advent-container.js",
+    "./advent-container.css": "./advent-container.css"
+  },
+  "files": [
+    "advent-door.js",
+    "advent-container.js",
+    "advent-container.css"
+  ],
+  "scripts": {
+    "test": "vitest run"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/11ty/advent-calendar.git"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@vitest/browser-playwright": "^5.1.2",
+    "playwright": "^1.65.2",
+    "vitest": "^5.1.2"
+  }
+}
