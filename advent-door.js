@@ -65,12 +65,17 @@ const css = `
 /* Date: a little desk-calendar page, like 📅. */
 .date{position:absolute;left:50%;top:50%;font-size:.75em;transform:translate(-50%,-50%);width:4.2em;border-radius:.45em;background:#fff;color:#1b1c20;text-align:center;font-family:var(--advent-door-font,system-ui,sans-serif);box-shadow:0 .15em 0 #d9d4cc,0 .3em .8em rgb(0 0 0/.3)}
 .date[hidden]{display:none}.date{backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .3s,box-shadow .3s}:host([open]) .date{transform:translate(-50%,-50%) translateZ(.35em);box-shadow:0 .15em 0 #d9d4cc,0 .25em 0 #c4beb4,0 .6em 1.2em rgb(0 0 0/.35)}
-:host([data-locked]) .date>:not(.status){opacity:.45}:host([data-locked]) .face{background:color-mix(in srgb,var(--_c) 85%,#000)}
+:host([data-locked]) .date>:not(.status):not(.until){opacity:.45}
+/* Locked doors lose their fill; a solid dark border keeps the empty frame reading as a door. */
+:host([data-locked]) .face{background:none;border-style:solid;border-color:color-mix(in srgb,var(--_c) 60%,#000)}
 .mon{display:block;height:1.35em;line-height:1.5em;border-radius:.45em .45em 0 0;background:var(--advent-door-date-accent,#e23b4b);color:#fff;font-size:.8em;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
 .mon:empty{height:.7em}
 .date::before,.date::after{content:"";position:absolute;top:-.3em;width:.36em;height:.6em;border-radius:.2em;background:linear-gradient(90deg,#6b6f78,#d6d9df 50%,#6b6f78);box-shadow:0 1px 1px rgb(0 0 0/.35)}
 .date::before{left:1em}.date::after{right:1em}
 .num{display:block;padding:.08em 0 .14em;font-size:2.2em;font-weight:800;line-height:1.1;letter-spacing:-.03em}
+/* Countdown under the calendar page; the door's ink, since a locked face has no fill of its own. */
+.until{position:absolute;left:50%;top:calc(100% + 1.5em);transform:translateX(-50%);color:color-mix(in srgb,var(--_ink) 78%,transparent);font-size:1.15em;font-weight:700;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;text-shadow:0 1px 2px rgb(0 0 0/.35)}
+.until[hidden]{display:none}
 .knob{--_ks:var(--advent-door-knob-size,2.4em);position:absolute;right:.25em;top:50%;width:var(--_ks);height:var(--_ks);margin-top:calc(var(--_ks) / -2);transform-style:preserve-3d;pointer-events:none}
 .knob>*{position:absolute;inset:0;margin:auto;transform-style:preserve-3d}
 .knob svg{display:block;width:100%;height:100%;overflow:visible}
@@ -89,9 +94,10 @@ const css = `
 .glint{opacity:.75;transition:opacity .3s}
 .door:hover .glint,.door:focus-visible .glint{opacity:1}
 /* Lock badge pinned to the calendar's corner. */
-.status{position:absolute;right:-.5em;bottom:-.5em;display:grid;place-items:center;width:1.5em;height:1.5em;border-radius:50%;background:#1b1c20;color:#fff;box-shadow:0 .1em .3em rgb(0 0 0/.35)}
-.status svg{width:.75em;height:.85em}
-.status span{display:none}
+.status{position:absolute;right:-.75em;bottom:-.75em;display:grid;place-items:center;width:2.1em;height:2.1em;border-radius:50%;background:#1b1c20;color:#fff;box-shadow:0 .1em .3em rgb(0 0 0/.35)}
+.status svg{width:1.05em;height:1.2em}
+/* Locked doors have no button to carry a label, so the badge names the state for screen readers. */
+.status span{position:absolute;width:1px;height:1px;margin:-1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
 .status[hidden]{display:none}
 :host([data-locked]) .door{cursor:not-allowed}
 .fx{position:absolute;inset:0;pointer-events:none;z-index:2}
@@ -141,6 +147,20 @@ export class AdventDoor extends HTMLElement {
 	get #calendarDate() {
 		let [y, m, d] = (this.getAttribute("unlock") || "").slice(0, 10).split("-").map(Number);
 		return y && m && d ? new Date(y, m - 1, d) : null;
+	}
+
+	get #lang() {
+		return this.closest("[lang]")?.lang || undefined;
+	}
+
+	// Whole calendar days until the door opens, so the count never hinges on the time of day.
+	get #days() {
+		let d = this.#calendarDate;
+		if(!d) {
+			return null;
+		}
+		let now = AdventDoor.now();
+		return Math.round((d - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
 	}
 
 	get locked() {
@@ -249,20 +269,22 @@ export class AdventDoor extends HTMLElement {
 
 	#render() {
 		let root = this.attachShadow({ mode: "open" });
+		// A locked door is a frame, not a control, so it renders as a span instead of a button.
+		let tag = this.locked ? "span" : "button";
 		root.innerHTML = `<style>${css}</style>
 <span class="glow"></span><span class="peek"></span>
 <div hidden><slot name="confetti"></slot></div>
-<button part="door" class="door" type="button" aria-controls="c">
+<${tag} part="door" class="door"${this.locked ? "" : ` type="button" aria-controls="c"`}>
 <span class="depth"><span class="leaf">
-<span part="face" class="face"><slot name="front"></slot><span class="panel"></span><span class="hinge t"></span><span class="hinge b"></span><span part="date" class="date"><span class="mon"></span><span part="number" class="num"></span><span part="status" class="status" hidden>${LOCK}<span></span></span></span><span class="plate">${PLATE}</span><span class="tint"></span></span>
+<span part="face" class="face"><slot name="front"></slot><span class="panel"></span><span class="hinge t"></span><span class="hinge b"></span><span part="date" class="date"><span class="mon"></span><span part="number" class="num"></span><span part="status" class="status" hidden>${LOCK}<span></span></span><span part="until" class="until" hidden></span></span><span class="plate">${PLATE}</span><span class="tint"></span></span>
 <span part="knob" class="knob"><span class="neck"><i></i><b></b></span><span class="ball">${BALL}</span></span>
 <span class="edge"></span>
 <span part="back" class="back"></span>
 </span></span>
-</button>
+</${tag}>
 <div part="contents" class="contents" id="c"><button part="close" class="close" type="button"><slot name="close"><svg viewBox="0 64 384 384" aria-hidden="true"><path fill="currentColor" d="M55.1 73.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L147.2 256 9.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192.5 301.3 329.9 438.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.8 256 375.1 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192.5 210.7 55.1 73.4z"/></svg></slot></button><div class="inner"><slot></slot></div><span class="shade"></span></div>
 <div class="fx"></div>`;
-		for(let k of ["date", "mon", "door", "leaf", "num", "status", "contents", "inner", "shade", "glow", "peek", "tint", "turn", "fx", "ball", "close", "depth", "star"]) {
+		for(let k of ["date", "mon", "until", "door", "leaf", "num", "status", "contents", "inner", "shade", "glow", "peek", "tint", "turn", "fx", "knob", "ball", "close", "depth", "star"]) {
 			this.#el[k] = root.querySelector(`.${k}`);
 		}
 		this.#el.when = this.#el.status.lastElementChild;
@@ -273,29 +295,57 @@ export class AdventDoor extends HTMLElement {
 		});
 	}
 
+	// Swap button for span (or back) when the locked state changes, keeping the door's contents.
+	#swapDoor(locked) {
+		let old = this.#el.door;
+		if(locked === (old.localName === "span")) {
+			return;
+		}
+		let el = document.createElement(locked ? "span" : "button");
+		el.className = "door";
+		el.setAttribute("part", "door");
+		if(!locked) {
+			el.type = "button";
+			el.setAttribute("aria-controls", "c");
+		}
+		el.append(...old.childNodes);
+		el.addEventListener("click", () => this.toggle());
+		old.replaceWith(el);
+		this.#el.door = el;
+	}
+
 	#sync() {
 		let day = this.getAttribute("day") || "";
 		let locked = this.locked;
 		let date = this.#calendarDate;
-		let when = date ? new Intl.DateTimeFormat(this.closest("[lang]")?.lang || undefined, { month: "short", day: "numeric" }).format(date) : "";
-		let { num, status, door, contents } = this.#el;
+		let { num, status, contents } = this.#el;
 
 		num.textContent = day;
 		this.#el.date.hidden = !day && !locked;
-		this.#el.mon.textContent = date ? new Intl.DateTimeFormat(this.closest("[lang]")?.lang || undefined, { month: "short" }).format(date) : "";
-		this.#el.when.textContent = when;
+		this.#el.mon.textContent = date ? new Intl.DateTimeFormat(this.#lang, { month: "short" }).format(date) : "";
 		status.hidden = !locked;
+		this.#el.until.hidden = !locked;
+		if(locked) {
+			let when = new Intl.DateTimeFormat(this.#lang, { month: "short", day: "numeric" }).format(date);
+			this.#el.until.textContent = new Intl.RelativeTimeFormat(this.#lang, { numeric: "auto" }).format(this.#days, "day");
+			this.#el.when.textContent = `Locked, opens ${when}`;
+		}
 		this.toggleAttribute("data-locked", locked);
-		door.setAttribute("aria-expanded", String(this.open));
-		door.setAttribute("aria-label", [`Door ${day}`.trim(), locked ? `opens ${when}` : ""].filter(Boolean).join(", "));
-		door.toggleAttribute("aria-disabled", locked);
+		this.#swapDoor(locked);
+		let door = this.#el.door;
+		if(!locked) {
+			door.setAttribute("aria-expanded", String(this.open));
+			door.setAttribute("aria-label", `Door ${day}`.trim());
+		}
 		this.#el.close.setAttribute("aria-label", `Close door ${day}`.trim());
 		contents.inert = !this.open;
 
-		// Unlock on time if the page stays open.
+		// Unlock on time if the page stays open, and roll the countdown over at midnight.
 		clearTimeout(this.#timer);
 		if(locked) {
-			this.#timer = setTimeout(() => this.#sync(), Math.min(this.unlockDate - AdventDoor.now() + 50, 2 ** 31 - 1));
+			let now = AdventDoor.now();
+			let midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+			this.#timer = setTimeout(() => this.#sync(), Math.min(this.unlockDate - now + 50, midnight - now + 50, 2 ** 31 - 1));
 		}
 	}
 
@@ -407,11 +457,20 @@ export class AdventDoor extends HTMLElement {
 		if(this.#reduced()) {
 			return;
 		}
-		let { leaf, turn, status } = this.#el;
+		let { leaf, turn, knob, status } = this.#el;
+		// The knob yanks against its plate, which stays put, while the door itself barely moves.
+		let yank = [[0, 0, 0], [-1.5, 1, -2], [1, -.8, 1.2], [-1.2, .8, -1.5], [.8, -.5, 1], [-.4, .3, -.5], [0, 0, 0]];
 		this.#run([
-			[turn, [0, -24, 14, -18, 8, -6, 0].map(d => ({ transform: `rotate(${d}deg)` })), 520, "ease-in-out"],
-			[leaf, [0, -2.2, 0, -1.6, 0, -.6, 0].map(d => ({ transform: `rotateY(${d}deg)` })), 520],
-			[status, [{ transform: "scale(1)" }, { transform: "scale(1.12)", offset: .3 }, { transform: "scale(1)" }], 520, "ease-out"],
+			[turn, [0, -43, 23, -33, 15, -9, 0].map(d => ({ transform: `rotate(${d}deg)` })), 620, "ease-in-out"],
+			[knob, yank.map(([x, y, r]) => ({ transform: `translate(${x}px,${y}px) rotate(${r}deg)` })), 620, "ease-in-out"],
+			[leaf, [0, -2.2, 0, -1.6, 0, -.6, 0].map(d => ({ transform: `rotateY(${d}deg)` })), 620],
+			[status, [
+				{ transform: "scale(1) rotate(0)" },
+				{ transform: "scale(1.35) rotate(-12deg)", offset: .22 },
+				{ transform: "scale(1.12) rotate(8deg)", offset: .46 },
+				{ transform: "scale(1.22) rotate(-5deg)", offset: .7 },
+				{ transform: "scale(1) rotate(0)" },
+			], 620, "ease-out"],
 		]);
 	}
 }
