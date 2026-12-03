@@ -79,8 +79,9 @@ const css = `
 .neck i{position:absolute;inset:0;margin:auto;width:30%;height:30%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f0c450,#a06c08 60%,#5e3b00);transform:translateZ(calc(var(--_ks) * .08))}
 /* Stem: one plane along the knob's axis, shaded like a cylinder. */
 .neck b{position:absolute;left:50%;top:35%;height:30%;width:calc(var(--_ks) * .4);border-radius:0 45% 45% 0 / 0 50% 50% 0;transform-origin:0 50%;transform:translateZ(calc(var(--_ks) * .08)) rotateY(-90deg);background:linear-gradient(#5e3b00,#c8921d 20%,#f6d77a 38%,#c8921d 60%,#6e4704 90%,#4a2e00)}
-.ball{width:50%;height:50%;transform:translateZ(calc(var(--_ks) * .58))}
-:host([open]) .ball{transform:translateZ(calc(var(--_ks) * .58)) rotateY(calc(var(--_a) * -1))}
+/* Nudged left to cancel the perspective drift from sitting right of the door's center. */
+.ball{width:50%;height:50%;transform:translateX(calc(var(--_ks) * -.06)) translateZ(calc(var(--_ks) * .58))}
+:host([open]) .ball{transform:translateX(calc(var(--_ks) * -.06)) translateZ(calc(var(--_ks) * .58)) rotateY(calc(var(--_a) * -1))}
 .turn{transform-box:fill-box;transform-origin:center}
 /* Hover: knob turns a smidge. On .star so it never fights the .turn animation. */
 .star{transform-box:fill-box;transform-origin:center;transition:transform .35s cubic-bezier(.3,.7,.3,1)}
@@ -318,10 +319,10 @@ export class AdventDoor extends HTMLElement {
 		let a = this.#css("--advent-door-angle", -100);
 		let ry = d => ({ transform: `rotateY(${d}deg)` });
 		// Ball faces the viewer as the door turns; a sphere reads round from any angle.
-		let z = ball.parentElement.offsetWidth * .58;
+		let z = ball.parentElement.offsetWidth * .58, nudge = ball.parentElement.offsetWidth * -.06;
 		let swing = frames => [
 			[leaf, frames.map(([d, offset, easing]) => ({ ...ry(d), offset, easing }))],
-			[ball, frames.map(([d, offset, easing]) => ({ transform: `translateZ(${z}px) rotateY(${-d}deg)`, offset, easing }))],
+			[ball, frames.map(([d, offset, easing]) => ({ transform: `translateX(${nudge}px) translateZ(${z}px) rotateY(${-d}deg)`, offset, easing }))],
 		];
 		let o = (v, offset) => ({ opacity: v, offset });
 
