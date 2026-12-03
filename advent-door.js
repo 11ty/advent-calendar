@@ -67,7 +67,7 @@ const css = `
 .date[hidden]{display:none}.date{backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .3s,box-shadow .3s}:host([open]) .date{transform:translate(-50%,-50%) translateZ(.35em);box-shadow:0 .15em 0 #d9d4cc,0 .25em 0 #c4beb4,0 .6em 1.2em rgb(0 0 0/.35)}
 :host([data-locked]) .date>:not(.status):not(.until){opacity:.45}
 /* Locked doors lose their fill; a solid dark border keeps the empty frame reading as a door. */
-:host([data-locked]) .face{background:none;border-style:solid;border-color:color-mix(in srgb,var(--_c) 60%,#000)}
+:host([data-locked]) .face{background:none;border-style:solid;border-color:color-mix(in srgb,color-mix(in srgb,var(--_c) 60%,#000) 55%,transparent)}
 .mon{display:block;height:1.35em;line-height:1.5em;border-radius:.45em .45em 0 0;background:var(--advent-door-date-accent,#e23b4b);color:#fff;font-size:.8em;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
 .mon:empty{height:.7em}
 .date::before,.date::after{content:"";position:absolute;top:-.3em;width:.36em;height:.6em;border-radius:.2em;background:linear-gradient(90deg,#6b6f78,#d6d9df 50%,#6b6f78);box-shadow:0 1px 1px rgb(0 0 0/.35)}
