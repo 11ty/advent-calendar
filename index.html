@@ -119,6 +119,7 @@ td code{font-size:13px;white-space:nowrap}
   "doors": [
     {
       "day": 1,
+      "brand": "build-awesome",
       "image": "possum.svg",
       "imagePosition": "right top / auto 90%",
       "attributes": { "confetti-colors": "#146ebe #ffc94a" },
@@ -127,7 +128,7 @@ td code{font-size:13px;white-space:nowrap}
     }
   ]
 }</code></pre></div>
-      <p class="note"><code>&lt;advent-window&gt;</code> fills only unlocked doors from <code>src</code>, so future content never ships in the markup. Image paths resolve against the JSON’s URL, entries with <code>confetti</code> throw it, and today’s door scrolls into view.</p>
+      <p class="note"><code>&lt;advent-window&gt;</code> fills only unlocked doors from <code>src</code>, so future content never ships in the markup. A <code>brand</code> icon shows faintly on the door face, even while locked. Image paths resolve against the JSON’s URL, entries with <code>confetti</code> throw it, and today’s door scrolls into view.</p>
       <p class="note">Without Web Awesome, add an icon as a child of <code>&lt;advent-window&gt;</code> with <code>slot</code> set to the <code>&lt;wa-icon&gt;</code> name it replaces, e.g. <code>&lt;svg slot="build-awesome"&gt;</code> or <code>@11ty/font-awesome</code>’s <code>&lt;i class="fa-brands fa-build-awesome" slot="build-awesome"&gt;</code>.</p>
       <h4>Sample Agent Prompt</h4>
       <div class="codebox"><wa-copy-button class="copy" from="code-prompt"></wa-copy-button><pre id="code-prompt"><code>Add an advent calendar to my site with &lt;advent-door&gt; and &lt;advent-window&gt; from https://advent-calendar.11ty.dev/.

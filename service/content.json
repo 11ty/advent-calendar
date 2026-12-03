@@ -2,6 +2,7 @@
   "doors": [
     {
       "day": 1,
+      "brand": "build-awesome",
       "image": "ba-didelphis-awesomenicus.svg",
       "imagePosition": "right -7em top 0 / auto 90%",
       "html": "<small><time datetime=\"2026-04\">April</time> <wa-icon family=\"brands\" name=\"build-awesome\" label=\"Build Awesome\"></wa-icon></small><h2>Let the browser pick the right image</h2><p>Lazy images can use <code>sizes=\"auto\"</code>, so the browser picks the right file from the rendered width. Let Build Awesome optimize your images without writing a <code>sizes</code> attribute.</p><div class=\"cta\"><a href=\"https://bsky.app/profile/11ty.dev/post/3mkbkvs5xr22v\"><wa-icon family=\"brands\" name=\"bluesky\" label=\"Source on Bluesky\"></wa-icon></a><a href=\"https://build.awesome.me/docs/plugins/image/\">Size me up</a></div>",
@@ -9,6 +10,7 @@
     },
     {
       "day": 2,
+      "brand": "font-awesome",
       "image": "icon-wizard.svg",
       "imagePosition": "right -3em top 3em / auto 80%",
       "attributes": {
@@ -20,6 +22,7 @@
     },
     {
       "day": 3,
+      "brand": "web-awesome",
       "attributes": {
         "confetti-colors": "#f36945 #ffc94a #ffffff #ffb199"
       },

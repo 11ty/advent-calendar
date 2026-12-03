@@ -22,6 +22,7 @@ advent-window .brand{white-space:nowrap}
 advent-window :is(wa-icon[family=brands][name=build-awesome],[data-icon=build-awesome]){color:#00a776}
 advent-window :is(wa-icon[family=brands][name=font-awesome],[data-icon=font-awesome]){color:#548cd8}
 advent-window :is(wa-icon[family=brands][name=web-awesome],[data-icon=web-awesome]){color:#f36945}
+advent-window>advent-door>[slot=front][data-brand]{inset:0;margin:auto;width:1em;height:1em;font-size:10em;color:#000;opacity:.12;pointer-events:none}
 `;
 
 // Wraps <advent-door> elements: fills unlocked doors from a JSON `src` and scrolls today's door into view.
@@ -83,7 +84,22 @@ export class AdventWindow extends HTMLElement {
 	// Locked doors are skipped so their content never reaches the DOM.
 	#fill(entry, base) {
 		let door = this.querySelector(`:scope > advent-door[day="${entry.day}"]`);
-		if(!door || door.locked || door.hasAttribute("data-loaded")) {
+		if(!door) {
+			return;
+		}
+		// The brand hint shows on the door face, even while locked.
+		if(entry.brand && !door.querySelector(":scope > [data-brand]")) {
+			let wa = document.createElement("wa-icon");
+			wa.setAttribute("family", "brands");
+			wa.setAttribute("name", entry.brand);
+			let fragment = new DocumentFragment();
+			fragment.append(wa);
+			let icon = this.#icons(fragment).firstElementChild;
+			icon.slot = "front";
+			icon.setAttribute("data-brand", "");
+			door.prepend(icon);
+		}
+		if(door.locked || door.hasAttribute("data-loaded")) {
 			return;
 		}
 		for(let [name, value] of Object.entries(entry.attributes || {})) {
@@ -111,7 +127,10 @@ export class AdventWindow extends HTMLElement {
 
 	// A child with a matching `slot` (e.g. `<svg slot="build-awesome">`) stands in for `<wa-icon name="build-awesome">`.
 	#parse(html = "") {
-		let fragment = document.createRange().createContextualFragment(html);
+		return this.#icons(document.createRange().createContextualFragment(html));
+	}
+
+	#icons(fragment) {
 		for(let wa of fragment.querySelectorAll("wa-icon")) {
 			let name = wa.getAttribute("name");
 			let src = this.querySelector(`:scope > [slot="${CSS.escape(name)}"]`);

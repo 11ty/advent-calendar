@@ -63,7 +63,7 @@ const css = `
 .hinge::after{content:"";position:absolute;left:.12em;top:.15em;bottom:.15em;width:.1em;border-radius:.05em;background:rgb(0 0 0/.25)}
 .hinge.t{top:13%}.hinge.b{bottom:13%}
 /* Date: a little desk-calendar page, like 📅. */
-.date{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:4.2em;border-radius:.45em;background:#fff;color:#1b1c20;text-align:center;font-family:var(--advent-door-font,system-ui,sans-serif);box-shadow:0 .15em 0 #d9d4cc,0 .3em .8em rgb(0 0 0/.3)}
+.date{position:absolute;left:50%;top:50%;font-size:.75em;transform:translate(-50%,-50%);width:4.2em;border-radius:.45em;background:#fff;color:#1b1c20;text-align:center;font-family:var(--advent-door-font,system-ui,sans-serif);box-shadow:0 .15em 0 #d9d4cc,0 .3em .8em rgb(0 0 0/.3)}
 .date[hidden]{display:none}.date{backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .3s,box-shadow .3s}:host([open]) .date{transform:translate(-50%,-50%) translateZ(.35em);box-shadow:0 .15em 0 #d9d4cc,0 .25em 0 #c4beb4,0 .6em 1.2em rgb(0 0 0/.35)}
 :host([data-locked]) .date>:not(.status){opacity:.45}:host([data-locked]) .face{background:color-mix(in srgb,var(--_c) 85%,#000)}
 .mon{display:block;height:1.35em;line-height:1.5em;border-radius:.45em .45em 0 0;background:var(--advent-door-date-accent,#e23b4b);color:#fff;font-size:.8em;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
