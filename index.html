@@ -10,19 +10,25 @@
 *{box-sizing:border-box;min-width:0}
 body{container-type:inline-size;margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif;overflow-x:clip}
 .band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5cqi,16px)}
+.band.stage{padding-block:0}
+.band:has(+ .band.stage){padding-block-end:0}
 .wrap{max-width:1100px;margin:0 auto}
 .stage{background:radial-gradient(120% 90% at 20% 0%,#cf2443,var(--board) 50%,#8f0c24);color:#fff}
 h1{font:800 clamp(32px,5vw,48px)/1.05 system-ui,sans-serif;letter-spacing:-.02em;margin:0}
-.lede{margin:8px 0 28px;color:#ffe3e8;max-width:40em}
+.lede{margin:8px 0 28px;color:var(--muted);max-width:40em}
 /* Full-bleed shelf: spans the viewport, with padding that lines the first card up with the content column. */
-.shelf{font-family:"Cera Round Pro",system-ui,sans-serif;--advent-door-font:"Cera Round Pro",sans-serif;--edge:max(5cqi,16px,(100cqi - 1100px) / 2);--advent-scroll-gap:clamp(1.5em,8cqi,5em);margin:-1em calc(50% - 50cqi);padding-inline:var(--edge);scroll-padding-inline:var(--edge)}
+.shelf{font-family:"Cera Round Pro",system-ui,sans-serif;--advent-door-font:"Cera Round Pro",sans-serif;--edge:max(5cqi,16px,(100cqi - 1100px) / 2);--advent-container-gap:clamp(1.5em,8cqi,5em);margin:0 calc(50% - 50cqi);padding-block:2em;padding-inline:var(--edge);scroll-padding-inline:var(--edge)}
 .shelf h2,.shelf [data-heading] p,.shelf advent-door::part(number){font-weight:900}
-.ctl{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:28px}
-.ctl label{display:flex;gap:10px;align-items:center;font-weight:600;min-height:44px;cursor:pointer}
-.ctl input{width:20px;height:20px;accent-color:#ffc94a}
-.btn{font:600 15px system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:2px solid #ffc94a;background:transparent;color:#fff;cursor:pointer}
-.btn:focus-visible{outline:3px solid #ffc94a;outline-offset:2px}
-.ctl span{color:#ffe3e8;font-size:14px}
+.solo{font-family:"Cera Round Pro",system-ui,sans-serif;--advent-door-font:"Cera Round Pro",sans-serif;--advent-container-door-width:20em;--advent-container-gap:3em;padding-block:0}
+.solo h2,.solo [data-heading] p{font-weight:900}
+/* A fixed basis, since the percentage in the default can't resolve while the box sizes to fit. */
+.solo>[data-heading]{flex-basis:13em}
+/* Never scrolls: wraps on narrow screens instead. */
+.solo{overflow:visible;flex-wrap:wrap}
+.solo>advent-door{max-width:100%}
+.demo-label{font:700 22px/1.2 system-ui,sans-serif;margin:32px 0 12px}
+.wrap>.demo-label:first-child{margin-block-start:0}
+.boxed{width:fit-content;padding:clamp(20px,4vw,40px);border-radius:16px}
 h3{font:700 22px/1.2 system-ui,sans-serif;margin:0 0 12px}
 h4{font:700 18px/1.2 system-ui,sans-serif;margin:32px 0 12px}
 #code-prompt{white-space:pre-wrap}
@@ -41,20 +47,41 @@ td code{font-size:13px;white-space:nowrap}
 .note{color:var(--muted);font-size:14px;margin:12px 0 0}
 @media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
 </style>
-<link rel="stylesheet" href="./advent-scroll.css">
+<link rel="stylesheet" href="./advent-container.css">
 <script type="module" src="./advent-door.js"></script>
-<script type="module" src="./advent-scroll.js"></script>
+<script type="module" src="./advent-container.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@awesome.me/webawesome@3.15.0/dist-cdn/styles/themes/default.css">
 <script type="module" src="https://cdn.jsdelivr.net/npm/@awesome.me/webawesome@3.15.0/dist-cdn/components/icon/icon.js"></script>
 <script type="module" src="https://cdn.jsdelivr.net/npm/@awesome.me/webawesome@3.15.0/dist-cdn/components/copy-button/copy-button.js"></script>
 </head>
 <body>
 <main>
-<section class="band stage" aria-labelledby="t">
+<section class="band" aria-labelledby="t">
   <div class="wrap">
-    <h1 id="t">&lt;advent-door&gt;</h1>
+    <h1 id="t">Advent Calendar</h1>
     <p class="lede">One dependency-free web component. Knob turns, latch pops, door swings, Font Awesome icons fly. Locked doors rattle.</p>
-    <advent-scroll class="shelf" src="https://build.awesome.me/api/advent/content.json">
+    <h2 class="demo-label">&lt;advent-door&gt;</h2>
+    <div class="stage boxed">
+    <advent-container class="solo" src="https://build.awesome.me/api/advent/content.json">
+      <div data-heading><p>Advent of Awesome</p><button type="button" data-today>Open Today</button></div>
+      <advent-door id="solo"></advent-door>
+    </advent-container>
+    <script>
+      // Keeps the standalone door on the visitor's current day.
+      {
+        let d = new Date();
+        let door = document.getElementById("solo");
+        door.setAttribute("day", d.getDate());
+        door.setAttribute("unlock", [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, "0")).join("-"));
+      }
+    </script>
+    </div>
+    <h2 class="demo-label">&lt;advent-container&gt;</h2>
+  </div>
+</section>
+<section class="band stage">
+  <div class="wrap">
+    <advent-container class="shelf" src="https://build.awesome.me/api/advent/content.json">
       <div data-heading><p>Advent of Awesome</p><button type="button" data-today>Open Today</button></div>
       <advent-door day="1" unlock="2026-12-01T00:00-06:00"></advent-door>
       <advent-door day="2" unlock="2026-12-02T00:00-06:00"></advent-door>
@@ -80,12 +107,7 @@ td code{font-size:13px;white-space:nowrap}
       <advent-door day="22" unlock="2026-12-22T00:00-06:00"></advent-door>
       <advent-door day="23" unlock="2026-12-23T00:00-06:00"></advent-door>
       <advent-door day="24" unlock="2026-12-24T00:00-06:00"></advent-door>
-    </advent-scroll>
-    <div class="ctl">
-      <label for="slow"><input type="checkbox" id="slow"> Slow motion</label>
-      <button class="btn" id="close" type="button">Close all doors</button>
-      <span id="log" aria-live="polite">Click a door.</span>
-    </div>
+    </advent-container>
   </div>
 </section>
 <section class="band">
@@ -107,16 +129,16 @@ td code{font-size:13px;white-space:nowrap}
 &lt;/advent-door&gt;</code></pre></div>
       <p class="note">Confetti clones each element in the confetti slot, like Web Awesome’s <code>&lt;wa-icon&gt;</code> or any <code>svg</code> or <code>img</code>. Without icons it throws paper.</p>
       <h4>A whole calendar</h4>
-      <div class="codebox"><wa-copy-button class="copy" from="code-scroll"></wa-copy-button><pre id="code-scroll"><code>&lt;link rel="stylesheet" href="advent-scroll.css"&gt;
+      <div class="codebox"><wa-copy-button class="copy" from="code-container"></wa-copy-button><pre id="code-container"><code>&lt;link rel="stylesheet" href="advent-container.css"&gt;
 &lt;script type="module" src="advent-door.js"&gt;&lt;/script&gt;
-&lt;script type="module" src="advent-scroll.js"&gt;&lt;/script&gt;
+&lt;script type="module" src="advent-container.js"&gt;&lt;/script&gt;
 
-&lt;advent-scroll src="content.json"&gt;
+&lt;advent-container src="content.json"&gt;
   &lt;div data-heading&gt;&lt;p&gt;Advent of Awesome&lt;/p&gt;&lt;button type="button" data-today&gt;Open Today&lt;/button&gt;&lt;/div&gt;
   &lt;advent-door day="1" unlock="2026-12-01T00:00-06:00"&gt;&lt;/advent-door&gt;
   &lt;advent-door day="2" unlock="2026-12-02T00:00-06:00"&gt;&lt;/advent-door&gt;
   &lt;!-- … through day 24 --&gt;
-&lt;/advent-scroll&gt;</code></pre></div>
+&lt;/advent-container&gt;</code></pre></div>
       <div class="codebox"><wa-copy-button class="copy" from="code-json"></wa-copy-button><pre id="code-json"><code>{
   "doors": [
     {
@@ -130,15 +152,15 @@ td code{font-size:13px;white-space:nowrap}
     }
   ]
 }</code></pre></div>
-      <p class="note"><code>&lt;advent-scroll&gt;</code> fills only unlocked doors from <code>src</code>, so future content never ships in the markup. A <code>brand</code> icon shows faintly on the door face, even while locked. Image paths resolve against the JSON’s URL, entries with <code>confetti</code> throw it, an optional <code>&lt;div data-heading&gt;</code> card moves just before today’s door (a <code>data-today</code> button inside scrolls to it and opens it), and today’s door scrolls into view.</p>
-      <p class="note">Without Web Awesome, add an icon as a child of <code>&lt;advent-scroll&gt;</code> with <code>slot</code> set to the <code>&lt;wa-icon&gt;</code> name it replaces, e.g. <code>&lt;svg slot="build-awesome"&gt;</code> or <code>@11ty/font-awesome</code>’s <code>&lt;i class="fa-brands fa-build-awesome" slot="build-awesome"&gt;</code>.</p>
+      <p class="note"><code>&lt;advent-container&gt;</code> fills only unlocked doors from <code>src</code>, so future content never ships in the markup. A <code>brand</code> icon shows faintly on the door face, even while locked. Image paths resolve against the JSON’s URL, entries with <code>confetti</code> throw it, an optional <code>&lt;div data-heading&gt;</code> card moves just before today’s door (a <code>data-today</code> button inside scrolls to it and opens it), and today’s door scrolls into view.</p>
+      <p class="note">Without Web Awesome, add an icon as a child of <code>&lt;advent-container&gt;</code> with <code>slot</code> set to the <code>&lt;wa-icon&gt;</code> name it replaces, e.g. <code>&lt;svg slot="build-awesome"&gt;</code> or <code>@11ty/font-awesome</code>’s <code>&lt;i class="fa-brands fa-build-awesome" slot="build-awesome"&gt;</code>.</p>
       <h4>Sample Agent Prompt</h4>
-      <div class="codebox"><wa-copy-button class="copy" from="code-prompt"></wa-copy-button><pre id="code-prompt"><code>Add an advent calendar to my site with &lt;advent-door&gt; and &lt;advent-scroll&gt; from https://github.com/11ty/advent-calendar.
-- Copy https://github.com/11ty/advent-calendar/blob/main/advent-door.js, https://github.com/11ty/advent-calendar/blob/main/advent-scroll.js and https://github.com/11ty/advent-calendar/blob/main/advent-scroll.css into my site.
-- Link advent-scroll.css in the &lt;head&gt; and load advent-door.js and advent-scroll.js as modules.
-- Inside &lt;advent-scroll src="https://build.awesome.me/api/advent/content.json"&gt;, add 24 empty &lt;advent-door&gt; elements, one per day, each with a day and an unlock date-time at midnight in my time zone (e.g. 2026-12-01T00:00-06:00).
+      <div class="codebox"><wa-copy-button class="copy" from="code-prompt"></wa-copy-button><pre id="code-prompt"><code>Add an advent calendar to my site with &lt;advent-door&gt; and &lt;advent-container&gt; from https://github.com/11ty/advent-calendar.
+- Copy https://github.com/11ty/advent-calendar/blob/main/advent-door.js, https://github.com/11ty/advent-calendar/blob/main/advent-container.js and https://github.com/11ty/advent-calendar/blob/main/advent-container.css into my site.
+- Link advent-container.css in the &lt;head&gt; and load advent-door.js and advent-container.js as modules.
+- Inside &lt;advent-container src="https://build.awesome.me/api/advent/content.json"&gt;, add 24 empty &lt;advent-door&gt; elements, one per day, each with a day and an unlock date-time at midnight in my time zone (e.g. 2026-12-01T00:00-06:00).
 - Don't put door content in the HTML, so future days aren't spoiled.
-- Door content uses Web Awesome &lt;wa-icon&gt; elements. If my site already renders Font Awesome icons another way (a kit, its CSS or @11ty/font-awesome sprites), use that instead of loading Web Awesome: add each icon as a child of &lt;advent-scroll&gt; with slot set to the icon name, e.g. &lt;i class="fa-brands fa-build-awesome" slot="build-awesome"&gt;&lt;/i&gt;. Icons used: build-awesome, font-awesome, web-awesome and bluesky (brands); star, snowflake, image, wand-magic-sparkles, bell, tree, candy-cane and window-maximize (solid).</code></pre></div>
+- Door content uses Web Awesome &lt;wa-icon&gt; elements. If my site already renders Font Awesome icons another way (a kit, its CSS or @11ty/font-awesome sprites), use that instead of loading Web Awesome: add each icon as a child of &lt;advent-container&gt; with slot set to the icon name, e.g. &lt;i class="fa-brands fa-build-awesome" slot="build-awesome"&gt;&lt;/i&gt;. Icons used: build-awesome, font-awesome, web-awesome and bluesky (brands); star, snowflake, image, wand-magic-sparkles, bell, tree, candy-cane and window-maximize (solid).</code></pre></div>
     </div>
     <div>
       <h3>API</h3>
@@ -163,14 +185,5 @@ td code{font-size:13px;white-space:nowrap}
   </div>
 </section>
 </main>
-<script>
-{
-const log = document.getElementById("log");
-document.getElementById("slow").addEventListener("change", e => e.target.checked ? document.body.style.setProperty("--advent-door-speed", ".25") : document.body.style.removeProperty("--advent-door-speed"));
-document.getElementById("close").addEventListener("click", () => document.querySelectorAll("advent-door[open]").forEach(d => d.toggle(false)));
-document.addEventListener("advent-door-toggle", e => { log.textContent = `Door ${e.target.getAttribute("day")} ${e.detail.open ? "opened" : "closed"}.`; });
-document.addEventListener("advent-door-locked", e => { log.textContent = `Door ${e.target.getAttribute("day")} is locked until ${e.detail.unlock.toLocaleDateString(undefined, { month: "long", day: "numeric" })}.`; });
-}
-</script>
 </body>
 </html>
