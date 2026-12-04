@@ -2,6 +2,8 @@
 
 Advent calendar web components: `<advent-door>` and `<advent-container>`.
 
+See it live at https://build.awesome.me/
+
 ## Install
 
 ```sh
