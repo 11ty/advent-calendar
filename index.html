@@ -62,16 +62,11 @@ td code{font-size:13px;white-space:nowrap}
     <div class="stage boxed">
     <advent-container class="solo" src="https://build.awesome.me/api/advent/content.json">
       <div data-heading><p>Advent of Awesome</p></div>
-      <advent-door id="solo"></advent-door>
+      <advent-door id="solo-no-unlock"></advent-door>
     </advent-container>
     <script>
-      // Keeps the standalone door on the visitor's current day.
-      {
-        let d = new Date();
-        let door = document.getElementById("solo");
-        door.setAttribute("day", d.getDate());
-        door.setAttribute("unlock", [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, "0")).join("-"));
-      }
+      // Keeps the standalone door on the visitor's current day; its `unlock` comes from the API.
+      document.getElementById("solo-no-unlock").setAttribute("day", new Date().getDate());
     </script>
     </div>
     <h2 class="demo-label">&lt;advent-container&gt;</h2>
