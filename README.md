@@ -24,12 +24,6 @@ npm install @11ty/advent-calendar
 </advent-container>
 ```
 
-When the JSON supplies each door's `unlock` date, the authored `<advent-door>` elements can be dropped — the container builds and dates the doors itself:
-
-```html
-<advent-container src="https://build.awesome.me/api/advent/content.json"></advent-container>
-```
-
 Demo and full docs: https://advent-calendar.11ty.dev/
 
 ## Sample service
@@ -46,7 +40,7 @@ The `src` attribute on `<advent-container>` can point to a static JSON file:
 }
 ```
 
-`unlock` is optional: include it and the container builds the door (future days can omit everything else, rendering as a locked frame). Omit it and the door must be authored in the markup with its own `unlock`. The content fields (`brand`, `image`, `imagePosition`, `html`, `confetti`, `attributes`) fill a door once it unlocks.
+`unlock` is optional and overrides the matching door's `unlock` in the markup. Doors are never created from the JSON.
 
 ## License
 

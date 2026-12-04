@@ -26,7 +26,7 @@ advent-container :is(wa-icon[family=brands][name=web-awesome],[data-icon=web-awe
 advent-container>advent-door>[slot=front][data-brand]{inset:0;margin:auto;width:1em;height:1em;font-size:10em;color:#000;opacity:.12;pointer-events:none}
 `;
 
-// Wraps <advent-door> elements: builds and fills them from a JSON `src` (the API owns each door's `unlock` date and content), puts a `[data-heading]` card before today's door and scrolls it into view.
+// Wraps <advent-door> elements: fills unlocked doors from a JSON `src`, puts a `[data-heading]` card before today's door and scrolls it into view.
 export class AdventContainer extends HTMLElement {
 	static tagName = "advent-container";
 
@@ -62,24 +62,13 @@ export class AdventContainer extends HTMLElement {
 
 	async connectedCallback() {
 		await customElements.whenDefined("advent-door");
-		// Authored doors are placed before the fetch so the row doesn't jump; doors built from the API are placed once it resolves.
-		let authored = this.doors.length > 0;
-		if(authored) {
-			this.#place();
-		}
-		await this.load();
-		if(!authored) {
-			this.#place();
-		}
-	}
-
-	// The heading card sits just before today's door, then it's centered.
-	#place() {
+		// The heading card sits just before today's door.
 		let heading = this.querySelector(":scope > [data-heading]");
 		if(heading && this.today) {
 			this.today.before(heading);
 		}
 		this.#reveal();
+		await this.load();
 	}
 
 	// Centers today's door, then opens it once the scroll settles.
@@ -134,20 +123,14 @@ export class AdventContainer extends HTMLElement {
 		}
 	}
 
-	// The API may own the schedule: a dated entry builds and dates its own door, and content is withheld while a door is locked.
+	// Locked doors are skipped so their content never reaches the DOM.
 	#fill(entry, base) {
-		// Older payloads carry no date, so the markup supplies the door and its `unlock`.
-		let unlock = entry.unlock ?? entry.attributes?.unlock;
 		let door = this.querySelector(`:scope > advent-door[day="${entry.day}"]`);
 		if(!door) {
-			if(!unlock) {
-				return;
-			}
-			door = document.createElement("advent-door");
-			door.setAttribute("day", String(entry.day));
-			this.append(door);
+			return;
 		}
-		// The date lands before `locked` is read so a future day renders as a frame.
+		// An `unlock` from the API overrides the markup's and lands before `locked` is read.
+		let unlock = entry.unlock ?? entry.attributes?.unlock;
 		if(unlock) {
 			door.setAttribute("unlock", unlock);
 		}

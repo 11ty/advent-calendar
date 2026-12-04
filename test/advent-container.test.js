@@ -74,22 +74,20 @@ test("Open Today opens today's door", async () => {
 	expect(door(scroll, 1).open).toBe(false);
 });
 
-test("builds doors from the API when entries carry a date", async () => {
+test("an API unlock overrides the markup and never creates doors", async () => {
 	vi.stubGlobal("fetch", vi.fn(async () => Response.json({
 		doors: [
-			{ day: 1, unlock: "2026-12-01T00:00-06:00", html: "<h2>One</h2>" },
-			{ day: 2, unlock: "2026-12-02T00:00-06:00", html: "<h2>Two</h2>" },
-			{ day: 3, unlock: "2026-12-03T00:00-06:00", html: "<h2>Three</h2>" },
+			{ day: 1, unlock: "2026-12-03T00:00-06:00", html: "<h2>One</h2>" },
+			{ day: 2, html: "<h2>Two</h2>" },
+			{ day: 4, unlock: "2026-12-01T00:00-06:00", html: "<h2>Four</h2>" },
 		],
 	})));
-	document.body.innerHTML = `<advent-container src="/content.json"><div data-heading><p>Title</p></div></advent-container>`;
-	let scroll = document.querySelector("advent-container");
-	await vi.waitFor(() => expect(scroll.querySelectorAll("advent-door").length).toBe(3));
-	// Day 3 is in the future (now is the 2nd): locked, dated, and its content is withheld.
-	expect(door(scroll, 3).getAttribute("unlock")).toBe("2026-12-03T00:00-06:00");
-	expect(door(scroll, 3).locked).toBe(true);
-	expect(door(scroll, 3).querySelector("h2")).toBeNull();
-	// Today is the last unlocked door, never the newest entry.
-	expect(scroll.today).toBe(door(scroll, 2));
-	expect(door(scroll, 2).querySelector("h2").textContent).toBe("Two");
+	let scroll = await mount();
+	// Day 1 was pushed to tomorrow by the API, so it locks and its content is withheld.
+	expect(door(scroll, 1).getAttribute("unlock")).toBe("2026-12-03T00:00-06:00");
+	expect(door(scroll, 1).locked).toBe(true);
+	expect(door(scroll, 1).querySelector("h2")).toBeNull();
+	// Day 4 has no door in the markup, so none is created.
+	expect(door(scroll, 4)).toBeNull();
+	expect(scroll.querySelectorAll("advent-door").length).toBe(3);
 });
