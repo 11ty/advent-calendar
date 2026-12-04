@@ -14,7 +14,7 @@
     "advent-container.css"
   ],
   "scripts": {
-    "test": "vitest run"
+    "test": "vitest run --config test/vitest.config.js"
   },
   "license": "MIT",
   "repository": {
