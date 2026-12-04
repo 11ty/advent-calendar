@@ -24,6 +24,19 @@ npm install @11ty/advent-calendar
 
 Demo and full docs: https://advent-calendar.11ty.dev/
 
+## Sample service
+
+The `src` attribute on `<advent-container>` can point to a static JSON file:
+
+```json
+{
+  "doors": [
+    { "day": 1, "brand": "build-awesome", "html": "<h2>Day one</h2>", "confetti": "🎉" },
+    { "day": 2, "html": "<h2>Day two</h2>" }
+  ]
+}
+```
+
 ## License
 
 MIT
