@@ -169,9 +169,13 @@ export class AdventDoor extends HTMLElement {
 	}
 
 	get #key() {
-		// Opened doors are remembered by default, keyed by `persist` or the unlock date; persist="off" opts out.
-		let k = this.getAttribute("persist") || this.getAttribute("unlock") || "";
-		return k && k !== "off" ? `advent-door:${k}` : "";
+		// Opened doors are remembered by default, keyed by `persist` or the unlock date; persist="off" opts out, set on the door or inherited from its container.
+		let own = this.getAttribute("persist");
+		if((own ?? this.closest("advent-container")?.getAttribute("persist")) === "off") {
+			return "";
+		}
+		let k = own || this.getAttribute("unlock") || "";
+		return k ? `advent-door:${k}` : "";
 	}
 
 	#css(name, fallback) {

@@ -52,3 +52,17 @@ test(`persist="off" doesn't save`, async () => {
 	await door.toggle(true);
 	expect(localStorage.length).toBe(0);
 });
+
+test(`container persist="off" opts every door out`, async () => {
+	document.body.insertAdjacentHTML("beforeend", `<advent-container persist="off"><advent-door day="2" unlock="2026-12-02T00:00-06:00"></advent-door></advent-container>`);
+	let door = document.body.querySelector("advent-door");
+	await door.toggle(true);
+	expect(localStorage.length).toBe(0);
+});
+
+test(`a door's own persist overrides the container`, async () => {
+	document.body.insertAdjacentHTML("beforeend", `<advent-container persist="off"><advent-door day="2" unlock="2026-12-02T00:00-06:00" persist="mine"></advent-door></advent-container>`);
+	let door = document.body.querySelector("advent-door");
+	await door.toggle(true);
+	expect(localStorage.getItem("advent-door:mine")).toBe("1");
+});
